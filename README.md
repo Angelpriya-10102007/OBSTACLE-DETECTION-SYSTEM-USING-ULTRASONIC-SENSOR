@@ -53,14 +53,57 @@ Step 7: Save Your Work
 
 
 ## Code:
-
+      #define trigPin 9
+      #define echoPin 10
+      #define ledPin 7
+      
+      long duration;
+      int distance;
+      
+      void setup()
+      {
+        pinMode(trigPin, OUTPUT);
+        pinMode(echoPin, INPUT);
+        pinMode(ledPin, OUTPUT);
+      
+        Serial.begin(9600);
+      }
+      
+      void loop()
+      {
+        digitalWrite(trigPin, LOW);
+        delayMicroseconds(2);
+      
+        digitalWrite(trigPin, HIGH);
+        delayMicroseconds(10);
+        digitalWrite(trigPin, LOW);
+      
+        duration = pulseIn(echoPin, HIGH);
+      
+        distance = duration * 0.034 / 2;
+      
+        Serial.print("Distance: ");
+        Serial.println(distance);
+      
+        if (distance <= 10)
+        {
+          digitalWrite(ledPin, HIGH);
+        }
+        else
+        {
+          digitalWrite(ledPin, LOW);
+        }
+      
+        delay(500);
+      }
 
 ## Output:
- 
+ <img width="1359" height="762" alt="image" src="https://github.com/user-attachments/assets/99fa8bb0-099a-4881-ac17-32997f3a546c" />
+<img width="1243" height="1600" alt="WhatsApp Image 2026-12-09 at 9 29 49 PM" src="https://github.com/user-attachments/assets/a4770dba-b7d9-4bdd-b03a-5b0e823ea564" />
+<img width="1211" height="748" alt="image" src="https://github.com/user-attachments/assets/f5965c66-feb0-403a-9491-0b03dd5c6403" />
 
 
 ## Result
+The simulation successfully measured the distance between the ultrasonic sensor HC-SR04 and the object. The real-time distance values were accurately displayed on the serial monitor in centimeters.
 
-
-Result:
-The simulation successfully measured the distance between the ultrasonic sensor  HC-SR04 and the object. The real-time distance values were accurately displayed on the serial monitor in centimeters.
+played on the serial monitor in centimeters.
