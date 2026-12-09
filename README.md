@@ -19,7 +19,8 @@ Tinkercad provides a simulation environment where this circuit can be virtually 
 
 
 ## Circuit Diagram:
- 
+ <img width="725" height="437" alt="image" src="https://github.com/user-attachments/assets/1e0b8159-b77e-4c0f-9942-bd8b2f90c15d" />
+
 ## Procedure: //Modify the procedure based on your circuit
 
 Step 1: Set Up the Tinkercad Environment
